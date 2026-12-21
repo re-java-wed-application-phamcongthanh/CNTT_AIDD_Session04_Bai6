@@ -34,9 +34,12 @@ Tiêu chí hoàn thành:
 ## Bước 3
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Thêm lệnh `due [<ngày>]` vào `todo.js` để liệt kê các việc chưa xong có hạn đến hoặc trước `<ngày>`, sắp xếp theo hạn và đánh dấu việc quá hạn.
+Bối cảnh: Bước 1 và Bước 2 đã hoàn thành: `add ... --han <YYYY-MM-DD>` lưu `due`, `isValidDate` kiểm tra ngày có thật, và `list` hiển thị `(hạn <ngày>)`. Dữ liệu lưu trong `todos.json` cùng thư mục.
+Ràng buộc: Chỉ sửa `todo.js`. Không cài gói npm ngoài. Không sửa `add`, `list`, `done`. Lệnh `due` chỉ đọc, không ghi `todos.json`. Nếu không đưa `<ngày>`, dùng ngày hôm nay theo giờ máy (không dùng UTC). Ngày sai định dạng hoặc không có thật phải báo lỗi một dòng ra stderr và thoát mã 1.
 Tiêu chí hoàn thành:
-- ...
+- `node todo.js due 2026-12-20` chỉ in việc chưa xong có hạn `<= 2026-12-20`, xếp theo hạn tăng dần (cùng hạn xếp theo số nhỏ trước), việc có hạn `< 2026-12-20` hiện `, quá hạn` trước dấu đóng ngoặc.
+- `node todo.js due` không truyền ngày dùng ngày hôm nay của máy và không làm đổi `todos.json`.
+- `node todo.js due 2026-12-01` khi không có việc đến hạn in `Không có việc đến hạn.` và thoát mã 0.
+- `node todo.js due 2026-13-40` in một dòng lỗi ra stderr và thoát mã 1.
 ```
