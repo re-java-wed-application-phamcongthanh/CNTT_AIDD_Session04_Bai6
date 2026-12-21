@@ -22,11 +22,13 @@ Tiêu chí hoàn thành:
 ## Bước 2
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Cập nhật lệnh `list` trong `todo.js` để hiển thị `(hạn <ngày>)` ở cuối dòng với các việc có trường `due`.
+Bối cảnh: Bước 1 đã hoàn thành lệnh `add ... --han <YYYY-MM-DD>` và lưu trường `due` vào `todos.json` (việc không có hạn không có trường `due`). Trong `mau_du_lieu/todos_cu.json` có dữ liệu cũ chưa có trường `due`.
+Ràng buộc: Chỉ sửa `todo.js`. Không cài gói npm ngoài. Không sửa `add` và `done` đã chạy đúng. Việc không có `due` (kể cả dữ liệu cũ) phải in y như cũ, tuyệt đối không in `(hạn undefined)`. Việc đã xong (`done: true`) vẫn giữ và hiển thị `due` bình thường.
 Tiêu chí hoàn thành:
-- ...
+- `node todo.js list` với việc #1 có `due: "2026-12-20"` và việc #2 không có hạn in `#1 [ ] A (hạn 2026-12-20)` và `#2 [ ] B`.
+- `node todo.js list` sau khi `node todo.js done 1` in `#1 [x] A (hạn 2026-12-20)`.
+- `node todo.js list` trên dữ liệu cũ `mau_du_lieu/todos_cu.json` in đúng 3 dòng như bản cũ, không lỗi và không có `(hạn ...)`.
 ```
 
 ## Bước 3
