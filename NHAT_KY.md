@@ -25,20 +25,20 @@ Số lượt gửi cho agent: 1 | Số lần quay lui: 0 | Bộ kiểm tra ngay 
 
 ## Bước 2: list hiện hạn
 
-- Chế độ và mức hỏi trước đã dùng: ...
+- Chế độ và mức hỏi trước đã dùng: Fast, bật hỏi trước mọi lệnh terminal và thay đổi tệp
 
 | Nguồn bằng chứng | Lệnh đã chạy | Kết quả đọc được |
 |---|---|---|
-| Bộ kiểm tra | `node kiem_tra.js 2` | ... |
-| Diff | ... | ... |
-| Chạy thật | ... | ... |
-| Bản lưu | `git diff --no-index ../ban_luu_b2.txt ../ban_sau_b2.txt` | ... |
+| Bộ kiểm tra | `node kiem_tra.js 2` | `14/14` đạt; không có tình huống hỏng |
+| Diff | `git status --short`, `git diff --stat` | Chỉ sửa `todo.js` (`+2 -1`), không đụng tệp khác |
+| Chạy thật | `node todo.js add A --han 2026-12-20`, `node todo.js done 1`, `node todo.js list` | In `#1 [x] A (hạn 2026-12-20)` |
+| Bản lưu | `git diff --no-index ../ban_luu_b2.txt ../ban_sau_b2.txt` | Không in gì, mã thoát `0` (dữ liệu cũ giữ nguyên 3 dòng) |
 
 | Điều thấy | Quyết định | Vì sao |
 |---|---|---|
-| ... | ... | ... |
+| Không thấy chỗ hỏng: kiểm tra `t.due` trước khi ghép `(hạn ${t.due})` nên việc cũ không bị `(hạn undefined)` | Giữ | Đạt 14/14 test và khớp bản lưu `todos_cu.json` |
 
-Số lượt gửi cho agent: ... | Số lần quay lui: ... | Bộ kiểm tra ngay khi agent báo xong: .../... | Sau khi xử lý: .../...
+Số lượt gửi cho agent: 1 | Số lần quay lui: 0 | Bộ kiểm tra ngay khi agent báo xong: 14/14 | Sau khi xử lý: 14/14
 
 ## Bước 3: lệnh due
 
